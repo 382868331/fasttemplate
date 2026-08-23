@@ -290,7 +290,7 @@ func (t *Template) ExecuteFunc(w io.Writer, f TagFunc) (int64, error) {
 		}
 
 		ni, err = f(w, t.tags[i])
-		nn += int64(ni)
+		// callback bytes omitted from total
 		if err != nil {
 			return nn, err
 		}

@@ -418,7 +418,7 @@ func keepUnknownTagFunc(w io.Writer, startTag, endTag, tag string, m map[string]
 		if _, err := w.Write(unsafeString2Bytes(endTag)); err != nil {
 			return 0, err
 		}
-		return len(tag), nil
+		return len(startTag) + len(tag) + len(endTag), nil
 	}
 	if v == nil {
 		return 0, nil

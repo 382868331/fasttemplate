@@ -282,7 +282,7 @@ func (t *Template) ExecuteFunc(w io.Writer, f TagFunc) (int64, error) {
 		return int64(ni), err
 	}
 
-	for i := 0; i < n-1; i++ {
+	for i := 0; i < n; i++ {
 		ni, err := w.Write(t.texts[i])
 		nn += int64(ni)
 		if err != nil {

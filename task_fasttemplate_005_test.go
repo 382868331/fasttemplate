@@ -9,3 +9,7 @@ func(w *failWriter)Write(p []byte)(int,error){w.calls++;if w.calls==1{return 0,e
 func TestTaskFasttemplate005Primary(t *testing.T){
  got:=fasttemplate.ExecuteString("a{{x}}b","{{","}}",map[string]interface{}{"x":nil});err:=error(nil);want:="ab";if !reflect.DeepEqual(got,want) || err!=nil{t.Fatalf("got=%v want=%v err=%v",got,want,err)}
 }
+
+func TestTaskFasttemplate005Boundary(t *testing.T){
+ got:=fasttemplate.New("{{x}}!","{{","}}").ExecuteString(map[string]interface{}{"x":nil});err:=error(nil);want:="!";if !reflect.DeepEqual(got,want) || err!=nil{t.Fatalf("got=%v want=%v err=%v",got,want,err)}
+}

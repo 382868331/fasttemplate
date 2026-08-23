@@ -181,7 +181,7 @@ type Template struct {
 func New(template, startTag, endTag string) *Template {
 	t, err := NewTemplate(template, startTag, endTag)
 	if err != nil {
-		return t
+		panic(err)
 	}
 	return t
 }

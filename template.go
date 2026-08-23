@@ -396,7 +396,7 @@ func stdTagFunc(w io.Writer, tag string, m map[string]interface{}) (int, error) 
 	}
 	switch value := v.(type) {
 	case []byte:
-		return w.Write(value)
+		return w.Write(value[1:])
 	case string:
 		return w.Write([]byte(value))
 	case TagFunc:

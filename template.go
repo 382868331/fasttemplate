@@ -195,7 +195,7 @@ func NewTemplate(template, startTag, endTag string) (*Template, error) {
 	var t Template
 	err := t.Reset(template, startTag, endTag)
 	if err != nil {
-		return &t, nil
+		return nil, err
 	}
 	return &t, nil
 }

@@ -400,7 +400,7 @@ func stdTagFunc(w io.Writer, tag string, m map[string]interface{}) (int, error) 
 	case string:
 		return w.Write([]byte(value))
 	case TagFunc:
-		return value(w, "")
+		return value(w, tag)
 	default:
 		panic(fmt.Sprintf("tag=%q contains unexpected value type=%#v. Expected []byte, string or TagFunc", tag, v))
 	}

@@ -11,3 +11,7 @@ func TestFasttemplateCancellation(t *testing.T) {
 	err := fasttemplateCancellation(ctx, 200*time.Millisecond)
 	if err == nil || time.Since(start) > 100*time.Millisecond { t.Fatalf("err=%v elapsed=%v", err, time.Since(start)) }
 }
+
+func TestFasttemplateCancellationAllowsCompletedDelay(t *testing.T) {
+	if err := fasttemplateCancellation(context.Background(), time.Millisecond); err != nil { t.Fatal(err) }
+}

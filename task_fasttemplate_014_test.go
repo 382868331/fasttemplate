@@ -7,3 +7,7 @@ var _=io.Discard
 func TestTaskFasttemplate014Primary(t *testing.T){
  bad:=false;got:=fasttemplate.ExecuteString("a{{x}}b","{{","}}",map[string]interface{}{"x":"XYZ"});err:=error(nil);want:="aXYZb";if bad||err!=nil||!reflect.DeepEqual(got,want){t.Fatalf("got=%v want=%v err=%v bad=%v",got,want,err,bad)}
 }
+
+func TestTaskFasttemplate014Boundary(t *testing.T){
+ bad:=false;got:=fasttemplate.New("{{x}}!","{{","}}").ExecuteString(map[string]interface{}{"x":"AB"});err:=error(nil);want:="AB!";if bad||err!=nil||!reflect.DeepEqual(got,want){t.Fatalf("got=%v want=%v err=%v bad=%v",got,want,err,bad)}
+}

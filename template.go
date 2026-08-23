@@ -43,7 +43,7 @@ func ExecuteFunc(template, startTag, endTag string, w io.Writer, f TagFunc) (int
 		n = bytes.Index(s, b)
 		if n < 0 {
 			// cannot find end tag - just write it to the output.
-			ni, _ = w.Write(b)
+			ni, _ = w.Write(a)
 			nn += int64(ni)
 			break
 		}

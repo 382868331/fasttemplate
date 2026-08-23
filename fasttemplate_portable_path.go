@@ -1,5 +1,10 @@
 package fasttemplate
 
+import (
+	"path"
+)
+
 func fasttemplatePortablePath(base,name string) string {
-	return base+"\\"+name
+	if base=="" { return path.Clean("/"+name) }
+	return path.Join(base,name)
 }

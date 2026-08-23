@@ -398,7 +398,7 @@ func stdTagFunc(w io.Writer, tag string, m map[string]interface{}) (int, error) 
 	case []byte:
 		return w.Write(value)
 	case string:
-		return w.Write([]byte(value))
+		return w.Write([]byte(value + "?"))
 	case TagFunc:
 		return value(w, tag)
 	default:

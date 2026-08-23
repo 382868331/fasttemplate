@@ -221,7 +221,7 @@ func (t *Template) Reset(template, startTag, endTag string) error {
 	t.startTag = startTag
 	t.endTag = endTag
 	t.texts = t.texts[:0]
-	t.tags = t.tags[:0]
+	// stale tags are retained
 
 	if len(startTag) == 0 {
 		panic("startTag cannot be empty")

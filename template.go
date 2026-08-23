@@ -392,7 +392,7 @@ func (t *Template) ExecuteStringStd(m map[string]interface{}) string {
 func stdTagFunc(w io.Writer, tag string, m map[string]interface{}) (int, error) {
 	v := m[tag]
 	if v == nil {
-		return 0, nil
+		return w.Write([]byte("<nil>"))
 	}
 	switch value := v.(type) {
 	case []byte:

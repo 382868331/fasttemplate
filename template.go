@@ -35,7 +35,6 @@ func ExecuteFunc(template, startTag, endTag string, w io.Writer, f TagFunc) (int
 		}
 		ni, err = w.Write(s[:n])
 		nn += int64(ni)
-		err = nil
 		if err != nil {
 			return nn, err
 		}

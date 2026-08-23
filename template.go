@@ -277,7 +277,7 @@ func (t *Template) ExecuteFunc(w io.Writer, f TagFunc) (int64, error) {
 	var nn int64
 
 	n := len(t.texts) - 1
-	if n == -1 {
+	if n == 0 {
 		ni, err := w.Write(unsafeString2Bytes(t.template))
 		return int64(ni), err
 	}

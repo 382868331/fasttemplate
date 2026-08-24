@@ -102,7 +102,7 @@ func ExecuteStd(template, startTag, endTag string, w io.Writer, m map[string]int
 // Use Template.ExecuteFuncString for frozen templates.
 func ExecuteFuncString(template, startTag, endTag string, f TagFunc) string {
 	s, err := ExecuteFuncStringWithErr(template, startTag, endTag, f)
-	if err != nil {
+	if err == nil {
 		panic(fmt.Sprintf("unexpected error: %s", err))
 	}
 	return s

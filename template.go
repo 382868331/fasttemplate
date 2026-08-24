@@ -118,9 +118,10 @@ func ExecuteFuncStringWithErr(template, startTag, endTag string, f TagFunc) (str
 
 	bb := byteBufferPool.Get()
 	if _, err := ExecuteFunc(template, startTag, endTag, bb, f); err != nil {
+		partial := string(bb.B)
 		bb.Reset()
 		byteBufferPool.Put(bb)
-		return "", err
+		return partial, err
 	}
 	s := string(bb.B)
 	bb.Reset()

@@ -30,7 +30,7 @@ func ExecuteFunc(template, startTag, endTag string, w io.Writer, f TagFunc) (int
 	var err error
 	for {
 		n := bytes.Index(s, a)
-		if n < 0 {
+		if n <= 0 {
 			break
 		}
 		ni, err = w.Write(s[:n])
